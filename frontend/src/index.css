@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+
+@import "tailwindcss";
+
+/* Global dark theme */
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #0b1120;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #0b1120;
+  color: #f9fafb;
+}
+
+/* Backgrounds */
+.bg-white {
+  background-color: #111827 !important;
+}
+
+.bg-slate-50 {
+  background-color: #0b1120 !important;
+}
+
+.bg-slate-100 {
+  background-color: #1f2937 !important;
+}
+
+.bg-orange-50 {
+  background-color: #261b16 !important;
+}
+
+.bg-orange-100 {
+  background-color: #422719 !important;
+}
+
+/* Text */
+.text-slate-900,
+.text-slate-800 {
+  color: #f9fafb !important;
+}
+
+.text-slate-700,
+.text-slate-600 {
+  color: #d1d5db !important;
+}
+
+.text-slate-500,
+.text-slate-400 {
+  color: #9ca3af !important;
+}
+
+/* Borders */
+.border-slate-100,
+.border-slate-200 {
+  border-color: #374151 !important;
+}
+
+/* Inputs */
+input,
+textarea,
+select {
+  background-color: #1f2937;
+  color: #f9fafb;
+  border-color: #374151;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9ca3af;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #f97316;
+  outline: none;
+}
+
+/* Tables */
+thead {
+  background-color: #1f2937;
+}
+
+tbody tr {
+  border-color: #374151;
+}
+
+/* Cards and shadows */
+.shadow-sm,
+.shadow-md,
+.shadow-lg,
+.shadow-xl {
+  --tw-shadow-color: rgb(0 0 0 / 35%);
+}
+
+/* Hover effects */
+.hover\:bg-slate-50:hover {
+  background-color: #1f2937 !important;
+}
+
+.hover\:bg-slate-100:hover {
+  background-color: #374151 !important;
+}
+
+/* Fix login, registration and other page backgrounds */
+.min-h-screen {
+  background-color: #0b1120 !important;
+}
+
+/* Support gray Tailwind backgrounds */
+.bg-gray-50,
+.bg-gray-100 {
+  background-color: #0b1120 !important;
+}
+
+.bg-gray-200 {
+  background-color: #1f2937 !important;
+}
+
+/* Improve login and registration text visibility */
+.text-gray-900,
+.text-gray-800 {
+  color: #f9fafb !important;
+}
+
+.text-gray-700,
+.text-gray-600 {
+  color: #d1d5db !important;
+}
+
+.text-gray-500,
+.text-gray-400 {
+  color: #9ca3af !important;
+}
+
+/* Login and registration card */
+.rounded-2xl.bg-white,
+.rounded-xl.bg-white {
+  background-color: #111827 !important;
+}
+
+/* Ensure page fills the screen */
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: #0b1120;
+}
