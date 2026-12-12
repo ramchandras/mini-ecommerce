@@ -11,6 +11,7 @@ import {
   LogOut,
   RefreshCw,
   AlertTriangle,
+  ShoppingBag
 } from "lucide-react";
 import api from "../services/api";
 
