@@ -1,31 +1,38 @@
 # Mini Ecommerce Application
 
-A full-stack mini ecommerce application where customers can browse products, manage their shopping cart, place orders, and track order status. Administrators can manage products, inventory, and customer orders.
+A full-stack ecommerce application built with React, Node.js, Express, and MongoDB. The platform allows customers to browse products, manage shopping carts, place Cash on Delivery (COD) orders, and track order status. Administrators can manage products, inventory, and customer orders through a dedicated admin dashboard.
+
+## Live Demo
+
+- **Frontend:** https://mini-ecommerce-seven-virid.vercel.app/
+- **Backend API:** https://mini-ecommerce-pdff.onrender.com
+- **GitHub Repository:** https://github.com/ramchandras/mini-ecommerce
+- **Database:** MongoDB Atlas
 
 ## Features
 
-### Customer
+### Customer Features
 - Customer registration and login using JWT authentication.
-- Browse and search products.
+- Browse, search, and view products.
 - View product details, prices, and availability.
 - Add products to cart and update quantities.
-- Remove items from cart.
-- Place orders using Cash on Delivery.
-- View order history and order status.
+- Remove items from the shopping cart.
+- Place orders using Cash on Delivery (COD).
+- View order history and track order status.
 - Receive welcome and order-related email notifications.
 
-### Admin
-- Secure admin authentication.
-- Dashboard with sales and order statistics.
+### Admin Features
+- Secure administrator authentication.
+- Dashboard displaying sales and order statistics.
 - Add, edit, and delete products.
-- Manage product stock.
-- View all customer orders.
+- Manage product inventory and stock.
+- View and manage customer orders.
 - Update order status.
 - Send email notifications when order status changes.
 
 ## Technology Stack
 
-**Frontend**
+### Frontend
 - React
 - Vite
 - Tailwind CSS
@@ -33,7 +40,7 @@ A full-stack mini ecommerce application where customers can browse products, man
 - Axios
 - Lucide React
 
-**Backend**
+### Backend
 - Node.js
 - Express.js
 - MongoDB
@@ -42,26 +49,28 @@ A full-stack mini ecommerce application where customers can browse products, man
 - bcryptjs
 - Nodemailer
 
-**Tools and Deployment**
+### Tools and Deployment
 - Git and GitHub
 - GitHub Actions
-- Vercel (Frontend)
-- Render (Backend)
-- MongoDB Atlas (Database)
+- Vercel – Frontend Hosting
+- Render – Backend Hosting
+- MongoDB Atlas – Database Hosting
 
 ## Project Structure
 
 ```text
 mini-ecommerce/
 ├── frontend/
+│   ├── public/
 │   └── src/
+│       ├── assets/
 │       ├── components/
 │       ├── context/
 │       ├── layout/
 │       ├── pages/
 │       ├── services/
 │       ├── App.jsx
-│       └── index.css
+│       └── main.jsx
 │
 ├── backend/
 │   ├── config/
@@ -70,10 +79,12 @@ mini-ecommerce/
 │   ├── models/
 │   ├── routes/
 │   ├── services/
-│   ├── .env
+│   ├── .env.example
 │   └── server.js
 │
-└── README.md
+├── README.md
+├── ERD.md
+└── API_DOCUMENTATION.md
 ```
 
 ## Getting Started
@@ -83,21 +94,23 @@ mini-ecommerce/
 - MongoDB Atlas account
 - Git
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/ramchandras/mini-ecommerce.git
 cd mini-ecommerce
 ```
 
-### 2. Configure the backend
+### 2. Backend Setup
+
+Navigate to the backend directory:
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file inside the backend folder:
+Create a `.env` file inside the backend directory and configure the following variables:
 
 ```env
 PORT=5000
@@ -112,25 +125,36 @@ EMAIL_USER=your_email
 EMAIL_PASS=your_email_app_password
 ```
 
-Start the backend:
+Start the backend development server:
 
 ```bash
 npm run dev
 ```
 
-Backend URL: `http://localhost:5000`
+Backend local URL: `http://localhost:5000`
 
-### 3. Configure the frontend
+### 3. Frontend Setup
 
-Open another terminal:
+Open another terminal and navigate to the frontend directory:
 
 ```bash
 cd frontend
 npm install
+```
+
+Create a `.env.local` file inside the frontend directory:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Start the frontend development server:
+
+```bash
 npm run dev
 ```
 
-Frontend URL: `http://localhost:5173`
+Frontend local URL: `http://localhost:5173`
 
 ## API Routes
 
@@ -153,35 +177,58 @@ Frontend URL: `http://localhost:5173`
 | Update Order Status | PUT | `/api/orders/admin/:id/status` |
 | Admin Dashboard | GET | `/api/admin/dashboard` |
 
-Protected endpoints require a JWT access token in the Authorization header:
+### Authentication
 
-```text
+Protected API endpoints require a JWT access token in the Authorization header:
+
+```http
 Authorization: Bearer YOUR_TOKEN
 ```
 
-Admin endpoints require an authenticated admin account.
+Admin endpoints require an authenticated administrator account.
+
+## Deployment Configuration
+
+### Frontend – Vercel
+- Root Directory: `frontend`
+- Framework Preset: Vite
+- Build Command: `npm run build`
+- Output Directory: `dist`
+- Environment Variable:
+
+```env
+VITE_API_URL=https://mini-ecommerce-pdff.onrender.com/api
+```
+
+### Backend – Render
+- Root Directory: `backend`
+- Build Command: `npm install`
+- Start Command: `npm start`
+- Configure backend environment variables in the Render dashboard.
+
+### Database – MongoDB Atlas
+- Hosted MongoDB database.
+- Backend connection configured using `MONGO_URI`.
 
 ## Environment Variables and Security
 
-- Never commit `.env` files or credentials to GitHub.
-- Configure production environment variables in the hosting platform.
+- Never commit `.env` or `.env.local` files to GitHub.
+- Configure production environment variables through the hosting platforms.
 - Use strong JWT secrets and database credentials.
-- Keep email app passwords private.
-
-## Deployment
-
-- **Frontend:** Add your Vercel URL here.
-- **Backend API:** Add your Render URL here.
-- **Database:** MongoDB Atlas.
+- Keep email app passwords and authentication tokens private.
+- Restrict database permissions and network access appropriately.
 
 ## Project Deliverables
 
-- GitHub repository
-- Deployed frontend and backend
-- Database schema / ER diagram
-- API documentation
-- GitHub Actions CI/CD workflow
+- Full-stack ecommerce application.
+- GitHub source code repository.
+- Deployed frontend and backend.
+- MongoDB database integration.
+- Database schema and ER diagram.
+- API documentation.
+- GitHub Actions CI workflow.
 
 ## Author
 
+**Ramchandra Sharma**  
 Full Stack Developer
