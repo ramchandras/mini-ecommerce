@@ -19,7 +19,8 @@
     "express-validator": "^7.3.2",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.3",
-    "nodemailer": "^10.6.5"
+    "nodemailer": "^10.6.5",
+    "resend": "^6.44.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"

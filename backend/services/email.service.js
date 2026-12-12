@@ -1,37 +1,32 @@
 
-const nodemailer = require("nodemailer");
+const { Resend } = require("resend");
 require("dotenv").config();
 
-const transporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS
-  }
-});
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const sendEmail = async ({ to, subject, html }) => {
   try {
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS
-      }
-    });
-
-    const info = await transporter.sendMail({
-      from: `"Mini Ecommerce" <${process.env.EMAIL_USER}>`,
+    const { data, error } = await resend.emails.send({
+      from: process.env.EMAIL_FROM || "Mini Ecommerce <onboarding@resend.dev>",
       to,
       subject,
       html
     });
 
-    console.log("Email sent:", info.messageId);
+    if (error) {
+      console.error("Email sending failed:", error.message);
+
+      return {
+        success: false,
+        error: error.message
+      };
+    }
+
+    console.log("Email sent successfully:", data.id);
 
     return {
       success: true,
-      messageId: info.messageId
+      messageId: data.id
     };
   } catch (error) {
     console.error("Email sending failed:", error.message);
